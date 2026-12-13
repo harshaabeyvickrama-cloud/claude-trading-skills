@@ -10,7 +10,7 @@ permalink: /en/skill-catalog/
 # Skill Catalog
 {: .no_toc }
 
-A comprehensive catalog of all 81 Claude Trading Skills organized by category. Badge indicators show API requirements at a glance.
+A comprehensive catalog of all 84 Claude Trading Skills organized by category. Badge indicators show API requirements at a glance.
 {: .fs-6 .fw-300 }
 
 > Use English skill names ("CANSLIM", "VCP", "FinViz", etc.) for best search results on this page.
@@ -54,6 +54,9 @@ A comprehensive catalog of all 81 Claude Trading Skills organized by category. B
 | `contrarian-setup-gate` | `workflow_step` | — |
 | `cot-contrarian-detector` | `workflow_step` | — |
 | `crypto-regime-analyzer` | `standalone` | Provides an independent crypto regime assessment on demand. |
+| `cse-data` | `internal_component` | — |
+| `cse-market-breadth` | `standalone` | Scores Colombo Stock Exchange breadth on demand by feeding CSE data to the unmodified market-breadth-analyzer; not yet wired into the US market-regime workflow. |
+| `cse-vcp-screener` | `standalone` | Screens Colombo Stock Exchange stocks on demand with the unmodified vcp-screener logic; not yet wired into the US swing workflow. |
 | `data-quality-checker` | `standalone` | Runs directly against a document before publication or review. |
 | `dividend-growth-pullback-screener` | `workflow_step` | — |
 | `dividend-growth-ranker` | `standalone` | Ranks an explicitly dated universe and dividend snapshot on demand using the fixed G1 research rules. |
@@ -137,6 +140,7 @@ A comprehensive catalog of all 81 Claude Trading Skills organized by category. B
 |-------|-------------|-----------------|
 | **[CANSLIM Screener]({{ '/en/skills/canslim-screener/' | relative_url }})** | Full 7-component CANSLIM growth stock scoring (C, A, N, S, L, I, M). Composite 0-100 ratings with bear market protection. Phase 3 implements 100% of O'Neil's methodology | <span class="badge badge-api">FMP Required</span> |
 | **[VCP Screener]({{ '/en/skills/vcp-screener/' | relative_url }})** | Detects Mark Minervini's Volatility Contraction Pattern on the S&P 500 or all US-listed stocks. Adds a broader setup-candidate tier (relaxed VCP, cup with handle, short base), a Focus List to read first, and a Breakouts Today table, with Finviz chart links | <span class="badge badge-api">FMP Required</span> |
+| **[CSE VCP Screener]({{ '/en/skills/cse-vcp-screener/' | relative_url }})** | Runs the VCP screener over Colombo Stock Exchange (CSE) stocks with cse.lk data, ASPI as the RS benchmark and LKR liquidity filters. Experimental | <span class="badge badge-free">No API</span> |
 | **[Relative Strength Ranker]({{ '/en/skills/relative-strength-ranker/' | relative_url }})** | Ranks a complete declared US-stock roster using aligned adjusted prices, multi-period returns, and actual 0-100 percentiles. Preserves original ranks after display filters and audits coverage. Offline snapshot calculation with optional FMP acquisition; beta | <span class="badge badge-optional">FMP Optional</span> |
 | **[Stockbee Momentum Burst Screener]({{ '/en/skills/stockbee-momentum-burst-screener/' | relative_url }})** | Stockbee-style short-term momentum burst screening: 4% breakout, dollar breakout, and range-expansion triggers scored 0-100 (A/B/Watch) with setup-quality and risk-distance filters. Candidate generation only — routes survivors to technical-analyst and position-sizer | <span class="badge badge-api">FMP Required</span> <span class="badge badge-optional">Local JSON Optional</span> |
 | **[Stockbee Exhaustion Hammer Screener]({{ '/en/skills/stockbee-exhaustion-hammer-screener/' | relative_url }})** | Stockbee-style selling-exhaustion hammer screening for liquid stocks with prior momentum, pullback depth, undercut/reclaim behavior, long lower-wick reversal geometry, and risk-distance filters. Candidate generation only | <span class="badge badge-api">FMP Required</span> <span class="badge badge-optional">Local JSON Optional</span> |
@@ -161,6 +165,8 @@ A comprehensive catalog of all 81 Claude Trading Skills organized by category. B
 | **[Market News Analyst]({{ '/en/skills/market-news-analyst/' | relative_url }})** | Collects and analyzes market-moving news from the past 10 days via WebSearch. Impact scoring: (Price Impact x Breadth) x Forward Significance | <span class="badge badge-free">No API</span> |
 | **Market Environment Analysis** | Comprehensive global macro briefing covering equity indices, FX, commodities, yields, and sentiment with structured reporting templates | <span class="badge badge-free">No API</span> |
 | **[Market Breadth Analyzer]({{ '/en/skills/market-breadth-analyzer/' | relative_url }})** | Quantifies market breadth health using a data-driven 6-component scoring system (0-100) from publicly available CSV data | <span class="badge badge-free">No API</span> |
+| **[CSE Market Breadth]({{ '/en/skills/cse-market-breadth/' | relative_url }})** | Scores Colombo Stock Exchange breadth 0-100 by feeding CSE stocks to the Market Breadth Analyzer (ASPI in place of the S&P 500). Experimental | <span class="badge badge-free">No API</span> |
+| **[CSE Data Adapter]({{ '/en/skills/cse-data/' | relative_url }})** | Caches CSE quotes, ~1 year of daily bars and the ASPI from cse.lk's public endpoints; data layer for the CSE skills. Experimental | <span class="badge badge-free">No API</span> |
 | **[Breakout Breadth Analyzer]({{ '/en/skills/breakout-breadth-analyzer/' | relative_url }})** | Measures how often recent US-stock 63-session high breakouts kept a gain after costs five sessions later, pooled over 20 sessions before the open of a chosen day and compared with the previous 20 sessions. Reproduces the research series from an events CSV, or detects events from local daily bars with point-in-time universe snapshots or an FMP daily update. A historical event share, not a probability or a buy signal; experimental | <span class="badge badge-optional">FMP Optional</span> |
 | **Uptrend Analyzer** | Diagnoses breadth health using Uptrend Ratio Dashboard tracking ~2,800 US stocks across 11 sectors. 5-component composite scoring with warning overlays | <span class="badge badge-free">No API</span> |
 | **Macro Regime Detector** | Detects structural macro regime transitions (1-2 year horizon) using 6-component cross-asset ratio analysis (RSP/SPY, yield curve, credit, size factor, sector rotation) | <span class="badge badge-optional">FMP Optional</span> |
@@ -402,5 +408,8 @@ A comprehensive catalog of all 81 Claude Trading Skills organized by category. B
 | Volatility Target Sizer | -- | -- | -- |
 | Weekly Performance Digest | -- | -- | -- |
 | Exit Manager | -- | -- | -- |
+| CSE Data Adapter | -- | -- | -- |
+| CSE Market Breadth | -- | -- | -- |
+| CSE VCP Screener | -- | -- | -- |
 
 "--" means not required. "Required" means the skill cannot run without that provider; "Recommended" means the provider is the preferred path but a fallback exists; "Optional" means it only enhances functionality.

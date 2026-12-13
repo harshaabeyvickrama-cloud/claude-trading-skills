@@ -19,7 +19,7 @@ generated: true
 
 | 合計 | 本番 | ベータ | 知識のみ | 実行可能 | テストあり | テストなし |
 |---:|---:|---:|---:|---:|---:|---:|
-| 81 | 63 | 15 | 3 | 78 | 78 | 0 |
+| 84 | 63 | 15 | 3 | 81 | 79 | 2 |
 
 ## テストカバレッジ
 
@@ -38,7 +38,7 @@ generated: true
 | FMP | 34 |
 | FINVIZ | 4 |
 | ALPACA | 2 |
-| その他の外部プロバイダ | 8 |
+| その他の外部プロバイダ | 11 |
 | オフライン（外部データなし） | 37 |
 
 ## ベータパイプライン
@@ -73,6 +73,9 @@ generated: true
 | **Contrarian Setup Gate** (`contrarian-setup-gate`) | 本番 | はい | はい | 98.2% |
 | **COT Contrarian Detector** (`cot-contrarian-detector`) | 本番 | はい | はい | 86.9% |
 | **Crypto Regime Analyzer** (`crypto-regime-analyzer`) | ベータ | はい | はい | 91.9% |
+| **CSE Data Adapter** (`cse-data`) | その他 (experimental) | はい | はい | not yet measured |
+| **CSE Market Breadth** (`cse-market-breadth`) | その他 (experimental) | はい | いいえ | not yet measured |
+| **CSE VCP Screener** (`cse-vcp-screener`) | その他 (experimental) | はい | いいえ | not yet measured |
 | **Data Quality Checker** (`data-quality-checker`) | 本番 | はい | はい | 81.9% |
 | **Dividend Growth Pullback Screener** (`dividend-growth-pullback-screener`) | 本番 | はい | はい | 86.9% |
 | **Dividend Growth Ranker** (`dividend-growth-ranker`) | ベータ | はい | はい | not yet measured |
