@@ -10,6 +10,67 @@ categories:
 - advanced-satellite
 - meta
 skills:
+- id: cse-data
+  display_name: CSE Data Adapter
+  category: market-regime
+  status: experimental
+  operational_role:
+    type: internal_component
+  summary: Refreshes a local cache of Colombo Stock Exchange (CSE) quotes, daily bars and ASPI from cse.lk public endpoints; shared data layer for the CSE skills.
+  timeframe: daily
+  difficulty: intermediate
+  integrations:
+  - id: cse_public_api
+    type: market_data
+    requirement: required
+    note: Undocumented public cse.lk JSON endpoints; no API key; about 1 year of history per request
+  inputs:
+  - cse_symbols
+  outputs:
+  - cse_price_cache
+  workflows: []
+- id: cse-market-breadth
+  display_name: CSE Market Breadth
+  category: market-regime
+  status: experimental
+  operational_role:
+    type: standalone
+    rationale: Scores Colombo Stock Exchange breadth on demand by feeding CSE data to the unmodified market-breadth-analyzer; not yet wired into the US market-regime workflow.
+  summary: Scores CSE market breadth 0-100 (share of CSE stocks above their moving average, trend, cycle, ASPI divergence) with the upstream market-breadth-analyzer.
+  timeframe: daily
+  difficulty: beginner
+  integrations:
+  - id: cse_public_api
+    type: market_data
+    requirement: required
+    note: CSE prices via the cse-data adapter; no API key
+  inputs:
+  - cse_price_cache
+  outputs:
+  - breadth_composite_score
+  - component_breakdown
+  workflows: []
+- id: cse-vcp-screener
+  display_name: CSE VCP Screener
+  category: swing-opportunity
+  status: experimental
+  operational_role:
+    type: standalone
+    rationale: Screens Colombo Stock Exchange stocks on demand with the unmodified vcp-screener logic; not yet wired into the US swing workflow.
+  summary: Screens CSE stocks for Minervini VCP setups with the upstream vcp-screener, using CSE data, ASPI as benchmark and LKR liquidity filters.
+  timeframe: daily
+  difficulty: intermediate
+  integrations:
+  - id: cse_public_api
+    type: market_data
+    requirement: required
+    note: CSE prices via the cse-data adapter; no API key
+  inputs:
+  - cse_price_cache
+  outputs:
+  - vcp_candidates
+  - setup_candidates
+  workflows: []
 - id: breakout-breadth-analyzer
   display_name: Breakout Breadth Analyzer
   category: market-regime

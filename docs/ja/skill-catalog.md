@@ -10,7 +10,7 @@ permalink: /ja/skill-catalog/
 # スキル一覧
 {: .no_toc }
 
-全81個のClaude Trading Skillsをカテゴリ別に紹介します。各スキルのAPI要件バッジで、利用に必要な外部サービスをすぐに確認できます。
+全84個のClaude Trading Skillsをカテゴリ別に紹介します。各スキルのAPI要件バッジで、利用に必要な外部サービスをすぐに確認できます。
 {: .fs-6 .fw-300 }
 
 > 検索は英語スキル名（"CANSLIM", "VCP", "FinViz"等）での検索を推奨します。日本語の部分一致検索は制限があります。
@@ -54,6 +54,9 @@ permalink: /ja/skill-catalog/
 | `contrarian-setup-gate` | `workflow_step` | — |
 | `cot-contrarian-detector` | `workflow_step` | — |
 | `crypto-regime-analyzer` | `standalone` | Provides an independent crypto regime assessment on demand. |
+| `cse-data` | `internal_component` | — |
+| `cse-market-breadth` | `standalone` | Scores Colombo Stock Exchange breadth on demand by feeding CSE data to the unmodified market-breadth-analyzer; not yet wired into the US market-regime workflow. |
+| `cse-vcp-screener` | `standalone` | Screens Colombo Stock Exchange stocks on demand with the unmodified vcp-screener logic; not yet wired into the US swing workflow. |
 | `data-quality-checker` | `standalone` | Runs directly against a document before publication or review. |
 | `dividend-growth-pullback-screener` | `workflow_step` | — |
 | `dividend-growth-ranker` | `standalone` | Ranks an explicitly dated universe and dividend snapshot on demand using the fixed G1 research rules. |
@@ -137,6 +140,7 @@ permalink: /ja/skill-catalog/
 |--------|------|---------|
 | **CANSLIM Screener** | William O'NeilのCANSLIM手法で成長株を7コンポーネントスコアリング。四半期決算、年次成長、新高値、需給、リーダーシップ、機関投資家、市場方向を分析 | <span class="badge badge-api">FMP必須</span> |
 | **VCP Screener** | Mark MinerviniのVolatility Contraction Pattern を、S&P 500 か米国の上場株全体から検出。広い候補の層（ゆるめた VCP、カップ・ウィズ・ハンドル、急騰後の短いベース）、先に見る Focus List、今日の上抜けの表を出し、Finviz のチャートの URL も付く | <span class="badge badge-api">FMP必須</span> |
+| **[CSE VCP Screener]({{ '/ja/skills/cse-vcp-screener/' | relative_url }})** | コロンボ証券取引所（CSE）の銘柄にVCPスクリーナーを適用。cse.lkのデータ、ASPIをRSのベンチマーク、LKR建ての流動性フィルター。実験的 | <span class="badge badge-free">API不要</span> |
 | **[Relative Strength Ranker]({{ '/ja/skills/relative-strength-ranker/' | relative_url }})** | 明示した米国株リスト全体を、営業日を揃えた調整済み価格と複数期間リターンで順位付け。実際の0〜100パーセンタイル、表示フィルター後も保持する元の順位、取得範囲の監査を提供。保存済みスナップショットで計算でき、FMP取得は任意。Beta | <span class="badge badge-optional">FMP任意</span> |
 | **Stockbee Momentum Burst Screener** | Stockbee型の短期モメンタムバースト候補をスクリーニング。4%ブレイクアウト、ドルブレイクアウト、レンジ拡大トリガーをセットアップ品質・リスク幅で0-100点（A/B/Watch）評価。候補生成専用で technical-analyst / position-sizer に接続 | <span class="badge badge-api">FMP必須</span> <span class="badge badge-optional">ローカルJSON任意</span> |
 | **[Stockbee Exhaustion Hammer Screener]({{ '/ja/skills/stockbee-exhaustion-hammer-screener/' | relative_url }})** | Stockbee型の売り枯れハンマー候補をスクリーニング。流動性、直前モメンタム、押し目の深さ、undercut/reclaim、長い下ヒゲ、終値位置、ストップまでのリスクを評価する候補生成専用スキル | <span class="badge badge-api">FMP必須</span> <span class="badge badge-optional">ローカルJSON任意</span> |
@@ -161,6 +165,8 @@ permalink: /ja/skill-catalog/
 | **[Market News Analyst]({{ '/ja/skills/market-news-analyst/' | relative_url }})** | WebSearch/WebFetchで過去10日間のニュースを収集。定量的インパクトスコアリングでランキング | <span class="badge badge-free">API不要</span> |
 | **Market Environment Analysis** | グローバルマクロブリーフィング。株式指数、為替、コモディティ、金利、センチメントを網羅 | <span class="badge badge-free">API不要</span> |
 | **[Market Breadth Analyzer]({{ '/ja/skills/market-breadth-analyzer/' | relative_url }})** | TraderMontyの公開CSVデータで6コンポーネントスコアリング（0-100）の市場幅評価 | <span class="badge badge-free">API不要</span> |
+| **[CSE Market Breadth]({{ '/ja/skills/cse-market-breadth/' | relative_url }})** | CSE銘柄をMarket Breadth Analyzerに渡して市場幅を0-100で評価（S&P 500の代わりにASPI）。実験的 | <span class="badge badge-free">API不要</span> |
+| **[CSE Data Adapter]({{ '/ja/skills/cse-data/' | relative_url }})** | cse.lkの公開エンドポイントからCSEの気配値、約1年分の日足、ASPIをキャッシュ。CSEスキルのデータ層。実験的 | <span class="badge badge-free">API不要</span> |
 | **[Breakout Breadth Analyzer]({{ '/ja/skills/breakout-breadth-analyzer/' | relative_url }})** | 米国株で直近に63営業日の高値を終値で上抜けた銘柄のうち、5営業日後にコスト控除後も利益が残った割合を、指定日の寄り前に分かる直近20営業日分で集計し、その前の20営業日と比べる。イベントCSVからの研究再現、ローカル日足と時点別の銘柄リストからの検出、FMPでの日次更新に対応。過去のイベントの割合であり、確率や買いシグナルではない。experimental | <span class="badge badge-optional">FMP任意</span> |
 | **Uptrend Analyzer** | 約2,800銘柄・11セクターの上昇トレンド比率を5コンポーネント複合スコアで診断 | <span class="badge badge-free">API不要</span> |
 | **Macro Regime Detector** | クロスアセット比率分析で構造的マクロレジーム転換（1-2年ホライズン）を検出 | <span class="badge badge-optional">FMP任意</span> |
@@ -327,6 +333,9 @@ permalink: /ja/skill-catalog/
 | Contrarian Setup Gate | - | - | - |
 | COT Contrarian Detector | 必須 | - | - |
 | Crypto Regime Analyzer | - | - | - |
+| CSE Data Adapter | - | - | - |
+| CSE Market Breadth | - | - | - |
+| CSE VCP Screener | - | - | - |
 | Data Quality Checker | - | - | - |
 | Dividend Growth Pullback Screener | 必須 | 推奨 | - |
 | Dividend Growth Ranker | - | - | - |

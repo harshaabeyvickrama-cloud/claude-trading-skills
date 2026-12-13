@@ -177,6 +177,65 @@
       "timeframe": "daily"
     },
     {
+      "category": "market-regime",
+      "difficulty": "intermediate",
+      "display_name": "CSE Data Adapter",
+      "id": "cse-data",
+      "integrations": [
+        {
+          "id": "cse_public_api",
+          "requirement": "required",
+          "type": "market_data"
+        }
+      ],
+      "operational_role": {
+        "type": "internal_component"
+      },
+      "status": "experimental",
+      "summary": "Refreshes a local cache of Colombo Stock Exchange (CSE) quotes, daily bars and ASPI from cse.lk public endpoints; shared data layer for the CSE skills.",
+      "timeframe": "daily"
+    },
+    {
+      "category": "market-regime",
+      "difficulty": "beginner",
+      "display_name": "CSE Market Breadth",
+      "id": "cse-market-breadth",
+      "integrations": [
+        {
+          "id": "cse_public_api",
+          "requirement": "required",
+          "type": "market_data"
+        }
+      ],
+      "operational_role": {
+        "rationale": "Scores Colombo Stock Exchange breadth on demand by feeding CSE data to the unmodified market-breadth-analyzer; not yet wired into the US market-regime workflow.",
+        "type": "standalone"
+      },
+      "status": "experimental",
+      "summary": "Scores CSE market breadth 0-100 (share of CSE stocks above their moving average, trend, cycle, ASPI divergence) with the upstream market-breadth-analyzer.",
+      "timeframe": "daily"
+    },
+    {
+      "category": "swing-opportunity",
+      "difficulty": "intermediate",
+      "display_name": "CSE VCP Screener",
+      "id": "cse-vcp-screener",
+      "integrations": [
+        {
+          "id": "cse_public_api",
+          "requirement": "required",
+          "type": "market_data"
+        }
+      ],
+      "operational_role": {
+        "rationale": "Screens Colombo Stock Exchange stocks on demand with the unmodified vcp-screener logic; not yet wired into the US swing workflow.",
+        "type": "standalone"
+      },
+      "status": "experimental",
+      "summary": "Screens CSE stocks for Minervini VCP setups with the upstream vcp-screener, using CSE data, ASPI as benchmark and LKR liquidity filters.",
+      "timeframe": "daily"
+    },
+    {
       "category": "meta",
       "difficulty": "beginner",
       "display_name": "Data Quality Checker",

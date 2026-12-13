@@ -19,7 +19,7 @@ Snapshot as of: `2026-11-17T15:35:54Z`
 
 | Total | production | beta | Knowledge-only | Executable | With tests | Without tests |
 |---:|---:|---:|---:|---:|---:|---:|
-| 81 | 63 | 15 | 3 | 78 | 78 | 0 |
+| 84 | 63 | 15 | 3 | 81 | 79 | 2 |
 
 ## Test coverage
 
@@ -38,7 +38,7 @@ Snapshot as of: `2026-11-17T15:35:54Z`
 | FMP | 34 |
 | FINVIZ | 4 |
 | ALPACA | 2 |
-| other external provider | 8 |
+| other external provider | 11 |
 | offline (no external data source) | 37 |
 
 ## Beta pipeline
@@ -73,6 +73,9 @@ Snapshot as of: `2026-11-17T15:35:54Z`
 | **Contrarian Setup Gate** (`contrarian-setup-gate`) | production | yes | yes | 98.2% |
 | **COT Contrarian Detector** (`cot-contrarian-detector`) | production | yes | yes | 86.9% |
 | **Crypto Regime Analyzer** (`crypto-regime-analyzer`) | beta | yes | yes | 91.9% |
+| **CSE Data Adapter** (`cse-data`) | other (experimental) | yes | yes | not yet measured |
+| **CSE Market Breadth** (`cse-market-breadth`) | other (experimental) | yes | no | not yet measured |
+| **CSE VCP Screener** (`cse-vcp-screener`) | other (experimental) | yes | no | not yet measured |
 | **Data Quality Checker** (`data-quality-checker`) | production | yes | yes | 81.9% |
 | **Dividend Growth Pullback Screener** (`dividend-growth-pullback-screener`) | production | yes | yes | 86.9% |
 | **Dividend Growth Ranker** (`dividend-growth-ranker`) | beta | yes | yes | not yet measured |
